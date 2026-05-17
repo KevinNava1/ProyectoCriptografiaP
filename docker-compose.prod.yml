@@ -1,0 +1,98 @@
+# ─────────────────────────────────────────────────────────────────────
+#  SecureRx — despliegue de PRODUCCIÓN (un solo host con Docker).
+#
+#  Servicios:
+#    db      — MySQL 8.4              (solo red interna de Docker)
+#    api     — FastAPI/uvicorn :8000  (solo red interna de Docker)
+#    web     — nginx: sirve el SPA + termina TLS 1.3 + proxea /api → api
+#    certbot — renueva el certificado Let's Encrypt automáticamente
+#
+#  Uso (ver DEPLOY.md para la guía completa):
+#    1. cp .env.prod.example .env   y rellena TODOS los valores
+#    2. ./init-letsencrypt.sh       (emite el certificado — solo la 1ª vez)
+#    3. docker compose -f docker-compose.prod.yml up -d --build
+# ─────────────────────────────────────────────────────────────────────
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?define DB_ROOT_PASSWORD en .env}
+      MYSQL_DATABASE: ${DB_NAME:-securerx}
+      MYSQL_USER: ${DB_USER:-rxuser}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?define DB_PASSWORD en .env}
+    command:
+      [
+        "--character-set-server=utf8mb4",
+        "--collation-server=utf8mb4_unicode_ci",
+      ]
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./eprescriptions-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER:-rxuser}
+      DB_PASSWORD: ${DB_PASSWORD:?define DB_PASSWORD en .env}
+      DB_NAME: ${DB_NAME:-securerx}
+      # OBLIGATORIO: el backend rechaza al arranque secretos < 32 chars.
+      JWT_SECRET: "${JWT_SECRET:?genera uno con openssl rand -hex 32}"
+      CA_DIR: /app/ca
+      # SPA y API comparten origen, así que el único origen permitido
+      # es el del propio dominio.
+      CORS_ORIGINS: https://${DOMAIN:?define DOMAIN en .env}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_NOMBRE: ${ADMIN_NOMBRE:-Administrador}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@securerx.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      APP_URL: https://${DOMAIN}
+    volumes:
+      - ca-data:/app/ca
+    # SIN ports: la API no se expone al host. Solo nginx la alcanza por
+    # la red interna de docker-compose.
+    expose:
+      - "8000"
+
+  web:
+    build: ./eprescriptions-frontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    # Recarga nginx cada 12 h para tomar el certificado renovado por certbot.
+    command: "/bin/sh -c 'while :; do sleep 43200 & wait $${!}; nginx -s reload; done & nginx -g \"daemon off;\"'"
+
+  certbot:
+    image: certbot/certbot
+    restart: unless-stopped
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    # Revisa cada 12 h; Let's Encrypt solo renueva si faltan < 30 días.
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 43200 & wait $${!}; done'"
+
+volumes:
+  dbdata:
+  ca-data:

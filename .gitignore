@@ -1,0 +1,7 @@
+init.sh
+
+# Despliegue de producción — NUNCA subir
+.env
+certbot/
+*.pem
+*.key

@@ -1,0 +1,81 @@
+# ─────────────────────────────────────────────────────────────────────
+#  SecureRx — SMOKE TEST LOCAL del stack de producción.
+#
+#  Levanta los mismos contenedores que docker-compose.prod.yml
+#  (db + api + web/nginx, mismos Dockerfile) pero en localhost y con un
+#  certificado AUTO-FIRMADO, para confirmar que todo encaja ANTES de
+#  crear la VM.
+#
+#  Diferencias con producción (a propósito):
+#    · Certificado auto-firmado en vez de Let's Encrypt → el navegador
+#      mostrará una advertencia (normal: "Avanzado → Continuar").
+#    · server_name localhost.
+#    · Sin servicio certbot (no hay nada que renovar en local).
+#    · Secretos de PRUEBA embebidos (NO son los de producción).
+#
+#  Uso:  ./test-local.sh
+# ─────────────────────────────────────────────────────────────────────
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: testroot
+      MYSQL_DATABASE: securerx
+      MYSQL_USER: rxuser
+      MYSQL_PASSWORD: testpass
+    command:
+      [
+        "--character-set-server=utf8mb4",
+        "--collation-server=utf8mb4_unicode_ci",
+      ]
+    volumes:
+      - dbdata-test:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-ptestroot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./eprescriptions-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: rxuser
+      DB_PASSWORD: testpass
+      DB_NAME: securerx
+      # Secreto de PRUEBA — 64 hex (32 bytes). NO usar en producción.
+      JWT_SECRET: "7f3a9c2e8b1d6045f2a7c9e4b8d1306a5c2f9e7b4a1d8c6053f2e9a7b4c1d8e0"
+      CA_DIR: /app/ca
+      CORS_ORIGINS: https://localhost
+      ADMIN_USERNAME: admin
+      ADMIN_NOMBRE: Administrador
+      ADMIN_EMAIL: admin@securerx.local
+      ADMIN_PASSWORD: Admin1234!
+      APP_URL: https://localhost
+    volumes:
+      - ca-test:/app/ca
+    expose:
+      - "8000"
+
+  web:
+    build: ./eprescriptions-frontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      # Puerto no estándar: en este equipo el 80 lo usa Apache y el 443 el
+      # stack de desarrollo. En la VM de producción sí serán 80 y 443.
+      - "8443:443"
+    volumes:
+      - ./nginx.test.conf:/etc/nginx/nginx.conf:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+
+volumes:
+  dbdata-test:
+  ca-test:

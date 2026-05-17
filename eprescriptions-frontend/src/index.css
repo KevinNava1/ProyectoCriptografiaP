@@ -1,0 +1,796 @@
+/* Fuentes auto-hospedadas vía @fontsource (antes se cargaban de Google Fonts,
+   que el CSP de producción bloquea). Mismos pesos que el @import original. */
+@import '@fontsource/syne/500.css';
+@import '@fontsource/syne/600.css';
+@import '@fontsource/syne/700.css';
+@import '@fontsource/syne/800.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/playfair-display/500.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/playfair-display/800.css';
+@import '@fontsource/playfair-display/900.css';
+@import '@fontsource/playfair-display/500-italic.css';
+@import '@fontsource/playfair-display/600-italic.css';
+@import '@fontsource/playfair-display/700-italic.css';
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-heading: 'Syne', 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-script: 'Playfair Display', 'Cambria', Georgia, serif;
+  --font-editorial: 'Playfair Display', 'Syne', serif;
+
+  --color-bg-primary: #EEF4FB;
+  --color-bg-secondary: #FFFFFF;
+  --color-bg-tertiary: #E4EEF8;
+  --color-cyan: #0A84FF;
+  --color-blue-deep: #0052CC;
+  --color-teal: #00B8D9;
+  --color-emerald: #00A870;
+  --color-amber: #B54708;
+  --color-red: #B42318;
+  --color-text-primary: #0B2443;
+  --color-text-secondary: #5B6B7B;
+
+  --radius: 0.9rem;
+}
+
+:root {
+  --background: #EEF4FB;
+  --foreground: #0B2443;
+  --bg-primary: #EEF4FB;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #E4EEF8;
+  --cyan: #0A84FF;
+  --blue-deep: #0052CC;
+  --teal: #00B8D9;
+  --violet: #4B60D9;
+  --emerald: #00A870;
+  --amber: #B54708;
+  --red: #B42318;
+  --text-primary: #0B2443;
+  --text-secondary: #5B6B7B;
+  --border-subtle: rgba(10, 36, 67, 0.08);
+  --border-strong: rgba(10, 36, 67, 0.16);
+
+  /* Glass tokens — translúcidos sobre el fondo del aurora */
+  --card-bg: rgba(255, 255, 255, 0.62);
+  --card-bg-hover: rgba(255, 255, 255, 0.78);
+  --card-border: rgba(10, 36, 67, 0.08);
+  --card-border-hover: rgba(10, 132, 255, 0.38);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --glass-soft:   rgba(255, 255, 255, 0.45);
+
+  --shadow-soft: 0 1px 2px rgba(10,36,67,0.04), 0 10px 28px rgba(10,36,67,0.07);
+  --shadow-hover: 0 2px 4px rgba(10,132,255,0.08), 0 18px 44px rgba(10,132,255,0.14);
+  --shadow-card:  0 1px 2px rgba(10,36,67,0.04), 0 18px 38px rgba(10,36,67,0.08);
+
+  --ring-focus: 0 0 0 4px rgba(10,132,255,0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 800px at 10% -10%, rgba(10,132,255,0.12), transparent 60%),
+    radial-gradient(900px 700px at 100% 110%, rgba(0,184,217,0.10), transparent 55%),
+    radial-gradient(700px 600px at 50% 50%, rgba(79,141,255,0.05), transparent 60%),
+    var(--bg-primary);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Syne', 'DM Sans', sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+p { margin: 0; }
+
+.font-mono, code, pre {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  margin: 0;
+}
+
+/* ─────────── Glass surfaces ─────────── */
+.glass {
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-soft {
+  background: var(--glass-soft);
+  backdrop-filter: blur(14px) saturate(1.05);
+  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ─────────── Secure card (translúcida, sobre aurora) ─────────── */
+.secure-card {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.secure-card.hoverable:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Bordecito degradado superior sutil */
+.secure-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(10,132,255,0.28), rgba(0,184,217,0.12) 45%, transparent 70%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glow-cyan {
+  box-shadow: 0 0 24px rgba(10,132,255,0.22), inset 0 0 0 1px rgba(10,132,255,0.18);
+}
+
+/* ─────────── Pulse dot (always visible) ─────────── */
+.dot-pulse {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 0 rgba(0,168,112,0.55);
+  animation: dotPulse 1.8s ease-out infinite;
+  flex-shrink: 0;
+  position: relative;
+}
+.dot-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.55;
+  animation: dotPulseRing 1.8s ease-out infinite;
+}
+.dot-pulse.cyan  { background: var(--cyan); animation-name: dotPulseCyan; }
+.dot-pulse.amber { background: #E08700;    animation-name: dotPulseAmber; }
+.dot-pulse.red   { background: var(--red); animation-name: dotPulseRed;   }
+
+@keyframes dotPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0,168,112,0.55); }
+  70%  { box-shadow: 0 0 0 12px rgba(0,168,112,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,168,112,0); }
+}
+@keyframes dotPulseCyan {
+  0%   { box-shadow: 0 0 0 0 rgba(10,132,255,0.55); }
+  70%  { box-shadow: 0 0 0 12px rgba(10,132,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(10,132,255,0); }
+}
+@keyframes dotPulseAmber {
+  0%   { box-shadow: 0 0 0 0 rgba(224,135,0,0.55); }
+  70%  { box-shadow: 0 0 0 12px rgba(224,135,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(224,135,0,0); }
+}
+@keyframes dotPulseRed {
+  0%   { box-shadow: 0 0 0 0 rgba(180,35,24,0.55); }
+  70%  { box-shadow: 0 0 0 12px rgba(180,35,24,0); }
+  100% { box-shadow: 0 0 0 0 rgba(180,35,24,0); }
+}
+@keyframes dotPulseRing {
+  0%   { transform: scale(1); opacity: 0.55; }
+  70%  { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* ─────────── Inputs ─────────── */
+.input-field {
+  display: block;
+  width: 100%;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+  outline: none;
+  font-family: inherit;
+}
+.input-field:focus {
+  border-color: var(--cyan);
+  background: #FFFFFF;
+  box-shadow: var(--ring-focus);
+}
+.input-field::placeholder { color: var(--text-secondary); opacity: 0.65; }
+
+textarea.input-field {
+  resize: vertical;
+  min-height: 110px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+input[type="number"].input-field { -moz-appearance: textfield; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ─────────── Buttons ─────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: 0.7rem 1.15rem; border-radius: 0.75rem;
+  font-weight: 600; cursor: pointer; border: 1px solid transparent;
+  transition: all 200ms ease;
+  font-size: 0.88rem;
+  line-height: 1;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+  user-select: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #0A84FF 0%, #0052CC 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(10,132,255,0.32);
+}
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 10px 28px rgba(10,132,255,0.48);
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: rgba(10,132,255,0.45);
+  background: rgba(10,132,255,0.08);
+  color: var(--cyan);
+}
+.btn-danger {
+  background: rgba(180,35,24,0.08);
+  color: #B42318;
+  border: 1px solid rgba(180,35,24,0.35);
+}
+.btn-danger:hover:not(:disabled) { background: rgba(180,35,24,0.14); }
+.btn-success {
+  background: linear-gradient(135deg, #00A870, #007049);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(0,168,112,0.32);
+}
+.btn-success:hover:not(:disabled) {
+  box-shadow: 0 10px 26px rgba(0,168,112,0.46);
+  transform: translateY(-1px);
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+.btn-lg { padding: 0.85rem 1.4rem; font-size: 0.95rem; }
+.btn-sm { padding: 0.5rem 0.85rem; font-size: 0.8rem; }
+
+/* ─────────── Scrollbar ─────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(10,36,67,0.18);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(10,132,255,0.35); background-clip: padding-box; border: 2px solid transparent; }
+
+/* ─────────── Glitch text ─────────── */
+.glitch { animation: glitchAnim 1.2s ease-out forwards; }
+@keyframes glitchAnim {
+  0% { filter: blur(8px); opacity: 0; transform: skewX(6deg); }
+  40% { filter: blur(2px); opacity: 0.8; }
+  100% { filter: blur(0); opacity: 1; transform: skewX(0); }
+}
+
+.hash-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--blue-deep);
+  font-size: 0.78rem;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+/* ─────────── 3D flip card ─────────── */
+.flip-card {
+  perspective: 1400px;
+  width: 100%;
+  height: 100%;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(.4,.2,.2,1);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.flip-back { transform: rotateY(180deg); }
+
+/* Dentro del flip las caras deben ser opacas: backdrop-filter dentro de un
+   contexto 3D captura lo que hay detrás de toda la tarjeta y se trasluce,
+   haciendo visible el contenido ajeno a la tarjeta durante y después del giro. */
+.flip-card .flip-face.secure-card {
+  background: rgb(245, 249, 255);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ─────────── Grid background ─────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(10,132,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,132,255,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─────────── Tiny helpers ─────────── */
+.label-xs {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.divider-v {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(180deg, transparent, var(--border-subtle), transparent);
+}
+
+/* ─────────── Checkboxes ─────────── */
+input[type="checkbox"] {
+  accent-color: #0A84FF;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ─────────── Page container ─────────── */
+.page-container {
+  max-width: 1320px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* Variante a todo el ancho: la página ocupa el área de contenido completa
+   en vez de quedar centrada con el tope de 1320px. */
+.page-container--full {
+  max-width: none;
+}
+
+/* ─────────── Modal card (sólido, sin transparencia) ─────────── */
+.modal-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(10, 36, 67, 0.14);
+  border-radius: 1.15rem;
+  box-shadow:
+    0 2px 4px rgba(10,36,67,0.06),
+    0 28px 64px rgba(10,36,67,0.28),
+    0 0 0 1px rgba(10,132,255,0.08) inset;
+  overflow: hidden;
+}
+.modal-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0A84FF, #00B8D9 50%, #0052CC);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─────────── Skeleton loader ─────────── */
+.skeleton-bar {
+  background: linear-gradient(90deg,
+    rgba(10,36,67,0.06) 0%,
+    rgba(10,132,255,0.10) 45%,
+    rgba(10,36,67,0.06) 100%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s linear infinite;
+  border-radius: 6px;
+}
+@keyframes skeletonShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─────────── Ripple (click feedback en botones) ─────────── */
+.ripple-host { position: relative; overflow: hidden; }
+.ripple-dot {
+  position: absolute;
+  border-radius: 9999px;
+  transform: scale(0);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: rippleExpand 0.62s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes rippleExpand {
+  to { transform: scale(1); opacity: 0; }
+}
+.btn.btn-ghost .ripple-dot { background: rgba(10,132,255,0.18); }
+.btn.btn-danger .ripple-dot { background: rgba(180,35,24,0.20); }
+
+/* ─────────── Shake (errores de validación) ─────────── */
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-8px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+  90% { transform: translateX(3px); }
+}
+.shake { animation: shakeX 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+.shake-input { animation: shakeX 0.45s cubic-bezier(.36,.07,.19,.97) both; }
+
+/* ─────────── Tilt 3D wrapper ─────────── */
+.tilt-host {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 280ms cubic-bezier(.22,1,.36,1);
+}
+.tilt-host > * {
+  transform: translateZ(0);
+}
+
+/* ─────────── Float empty-state illustration ─────────── */
+@keyframes emptyFloat {
+  0%, 100% { transform: translateY(0); }
+  50%     { transform: translateY(-8px); }
+}
+.empty-float { animation: emptyFloat 3.6s ease-in-out infinite; }
+
+/* ─────────── Tipografía decorativa ─────────── */
+/* font-script: italic elegante (Playfair italic), no manuscrito. */
+.font-script    { font-family: var(--font-script); font-style: italic; font-weight: 600; letter-spacing: -0.005em; }
+.font-editorial { font-family: var(--font-editorial); letter-spacing: -0.02em; }
+
+/* ─────────── Glass premium para plantillas Rx/ticket ─────────── */
+/* Más translúcido y blur más fuerte para que el aurora viva claro detrás. */
+.glass-template {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.62), rgba(244,250,255,0.42)),
+    rgba(255,255,255,0.10);
+  backdrop-filter: blur(28px) saturate(1.35);
+  -webkit-backdrop-filter: blur(28px) saturate(1.35);
+  border: 1px solid rgba(10,132,255,0.22);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 1px rgba(255,255,255,0.6) inset,
+    0 28px 70px rgba(10,36,67,0.16),
+    0 2px 4px rgba(10,132,255,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.glass-template::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: linear-gradient(135deg,
+    rgba(10,132,255,0.55),
+    rgba(0,184,217,0.30) 35%,
+    transparent 60%,
+    rgba(10,132,255,0.22) 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ─────────── Patrón decorativo recetario (caduceo SVG inline) ─────────── */
+.rx-pattern {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(10,132,255,0.10) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Marca de agua del recetario — el shield grande pero muy translúcido */
+.rx-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.06;
+  z-index: 0;
+}
+
+/* ─────────── Ticket de farmacia ─────────── */
+/* Bordes perforados realistas (semicírculos blancos en los costados) */
+.ticket-perforation {
+  position: relative;
+  background:
+    radial-gradient(circle at 0 50%, transparent 11px, rgba(255,255,255,0.92) 11.5px) left/12px 22px repeat-y,
+    radial-gradient(circle at 100% 50%, transparent 11px, rgba(255,255,255,0.92) 11.5px) right/12px 22px repeat-y,
+    linear-gradient(135deg, rgba(255,255,255,0.78), rgba(244,250,255,0.62));
+  background-color: rgba(255,255,255,0.05);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(24px) saturate(1.25);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  box-shadow:
+    0 24px 60px rgba(10,36,67,0.14),
+    0 1px 1px rgba(255,255,255,0.7) inset;
+}
+
+/* Línea de corte (dashed) entre la sección principal y el stub */
+.ticket-cut {
+  border-top: 2px dashed rgba(10,36,67,0.22);
+  position: relative;
+}
+.ticket-cut::before,
+.ticket-cut::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  box-shadow: 0 0 0 1px rgba(10,36,67,0.10) inset;
+}
+.ticket-cut::before { left: -9px; }
+.ticket-cut::after  { right: -9px; }
+
+/* ─────────── Sello animado (stamp imprintado) ─────────── */
+@keyframes stampImpress {
+  0%   { transform: scale(2.2) rotate(-8deg); opacity: 0; filter: blur(8px); }
+  60%  { transform: scale(0.92) rotate(-8deg); opacity: 1; filter: blur(0); }
+  78%  { transform: scale(1.04) rotate(-8deg); }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+.stamp-impress { animation: stampImpress 0.7s cubic-bezier(.22,1,.36,1) both; }
+
+/* ─────────── Heartbeat trace ─────────── */
+@keyframes heartTrace {
+  0%   { stroke-dashoffset: 800; }
+  100% { stroke-dashoffset: -800; }
+}
+.heart-trace {
+  stroke-dasharray: 200 800;
+  animation: heartTrace 4.5s linear infinite;
+}
+
+/* ─────────── Shine sweep (brillo barriendo cards) ─────────── */
+@keyframes shineSweep {
+  0%   { transform: translateX(-50%) skewX(-15deg); opacity: 0; }
+  25%  { opacity: 1; }
+  100% { transform: translateX(380%) skewX(-15deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="shineSweep"] { animation: none !important; }
+}
+
+/* ─────────── Floating capsule ─────────── */
+@keyframes capsuleFloat {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50%     { transform: translateY(-12px) rotate(-4deg); }
+}
+.capsule-float { animation: capsuleFloat 5.5s ease-in-out infinite; }
+
+/* ─────────── Audit timeline ─────────── */
+.audit-line {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg,
+    rgba(10,132,255,0.45) 0%,
+    rgba(10,132,255,0.18) 50%,
+    rgba(10,132,255,0.05) 100%);
+  border-radius: 2px;
+}
+
+/* ─────────── Reduce-motion overrides extra ─────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ripple-dot, .shake, .shake-input, .empty-float { animation: none !important; }
+}
+
+/* ─────────── Sonner overrides ─────────── */
+[data-sonner-toaster] {
+  --toast-radius: 0.85rem;
+}
+[data-sonner-toast] {
+  font-family: 'DM Sans', sans-serif !important;
+  border-radius: var(--toast-radius) !important;
+  position: relative;
+  overflow: hidden;
+}
+[data-sonner-toast] [data-title] { font-weight: 600 !important; }
+[data-sonner-toast] [data-description] { color: var(--text-secondary) !important; }
+
+/* Slide-in suave desde la derecha (sonner por defecto entra con scale).
+   Forzamos transición consistente con el design system. */
+[data-sonner-toast][data-mounted="true"] {
+  animation: toastIn 0.35s cubic-bezier(.22,1,.36,1) both !important;
+}
+[data-sonner-toast][data-removed="true"] {
+  animation: toastOut 0.22s ease-in both !important;
+}
+@keyframes toastIn {
+  0%   { transform: translateX(24px); opacity: 0; }
+  100% { transform: translateX(0);    opacity: 1; }
+}
+@keyframes toastOut {
+  0%   { transform: translateX(0);    opacity: 1; }
+  100% { transform: translateX(40px); opacity: 0; }
+}
+
+/* Barra de progreso interna — drena la duración del toast. */
+[data-sonner-toast]:not([data-type="loading"])::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0A84FF, #00B8D9, #0052CC);
+  transform-origin: left;
+  animation: toastProgress var(--toast-duration, 4000ms) linear forwards;
+  pointer-events: none;
+}
+[data-sonner-toast][data-type="success"]::after {
+  background: linear-gradient(90deg, #00A870, #00B8D9);
+}
+[data-sonner-toast][data-type="error"]::after {
+  background: linear-gradient(90deg, #B42318, #E08700);
+}
+[data-sonner-toast][data-type="warning"]::after {
+  background: linear-gradient(90deg, #E08700, #B54708);
+}
+@keyframes toastProgress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+[data-sonner-toast][data-expanded="true"]::after { animation-play-state: paused; }
+[data-sonner-toast]:hover::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  [data-sonner-toast]::after { display: none !important; }
+  [data-sonner-toast][data-mounted="true"],
+  [data-sonner-toast][data-removed="true"] { animation: none !important; }
+}
+
+/* ─────────── Aurora blobs (softer, light-theme friendly) ─────────── */
+.aurora-blob {
+  position: absolute;
+  width: 640px; height: 640px;
+  border-radius: 50%;
+  filter: blur(100px);
+  mix-blend-mode: multiply;
+  will-change: transform;
+  pointer-events: none;
+  opacity: 0.45;
+}
+.aurora-blob-1 {
+  background: radial-gradient(circle, #0A84FF, transparent 60%);
+  top: -18%; left: -12%;
+  animation: auroraFloat1 18s ease-in-out infinite;
+}
+.aurora-blob-2 {
+  background: radial-gradient(circle, #00B8D9, transparent 60%);
+  bottom: -14%; right: -10%;
+  animation: auroraFloat2 22s ease-in-out infinite;
+}
+.aurora-blob-3 {
+  background: radial-gradient(circle, #6FB3FF, transparent 60%);
+  top: 40%; left: 42%;
+  animation: auroraFloat3 26s ease-in-out infinite;
+}
+@keyframes auroraFloat1 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%     { transform: translate(120px,80px) scale(1.2); }
+}
+@keyframes auroraFloat2 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%     { transform: translate(-140px,-100px) scale(1.15); }
+}
+@keyframes auroraFloat3 {
+  0%,100% { transform: translate(-50%,-50%) scale(1); }
+  50%     { transform: translate(-30%,-60%) scale(1.3); }
+}
+
+/* ─────────── ECG line ─────────── */
+.ecg-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: ecgDraw 3.6s linear infinite;
+}
+@keyframes ecgDraw { to { stroke-dashoffset: -1200; } }
+
+/* ─────────── Floats / Spins ─────────── */
+@keyframes softFloat {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-10px); }
+}
+.float-slow { animation: softFloat 5.5s ease-in-out infinite; }
+.float-mid  { animation: softFloat 4s ease-in-out infinite; }
+.float-fast { animation: softFloat 3s ease-in-out infinite; }
+
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinSlow 24s linear infinite; transform-origin: center; }
+.spin-mid  { animation: spinSlow 12s linear infinite; transform-origin: center; }
+
+/* ─────────── Role ring ─────────── */
+.role-ring {
+  box-shadow: 0 0 0 4px rgba(10,132,255,0.15);
+}
+
+/* ─────────── Accesibilidad: reducir animación ─────────── */
+/* Aplica WCAG 2.1 SC 2.3.3 — usuarios con `prefers-reduced-motion: reduce`
+   no deben ver animaciones que distraigan o causen mareo. Apagamos TODAS
+   las transiciones y keyframes (incluyendo las que inyecta framer-motion
+   vía transform/transition) reduciéndolas a ~0ms. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .aurora-blob,
+  .spin-slow, .spin-mid,
+  .float-slow, .float-mid, .float-fast,
+  .ecg-line, .skeleton-bar, .dot-pulse, .dot-pulse::after {
+    animation: none !important;
+  }
+  .glitch { animation: none !important; filter: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* ─────────── Responsive helpers ─────────── */
+@media (max-width: 480px) {
+  .btn { padding: 0.65rem 1rem; font-size: 0.82rem; }
+  .btn-lg { padding: 0.75rem 1.1rem; font-size: 0.88rem; }
+}
